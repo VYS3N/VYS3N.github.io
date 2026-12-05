@@ -1,0 +1,23 @@
+/* Only the title moves during the home-to-article transition. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  :root { view-transition-name: none; }
+  [data-title-in-flight] { view-transition-name: post-title; }
+  .home-writing [data-title-in-flight] { display: inline-block; }
+  .article-main h1[data-title-in-flight] { inline-size: fit-content; max-inline-size: 100%; }
+  .article-main h1[data-title-arrival] { animation: none; }
+
+  ::view-transition-group(post-title) {
+    animation-duration: 330ms;
+    animation-timing-function: cubic-bezier(.22, .7, .24, 1);
+    pointer-events: none;
+  }
+  ::view-transition-old(post-title) {
+    animation: title-old-out 330ms ease-in-out both;
+  }
+  ::view-transition-new(post-title) {
+    animation: title-new-in 330ms ease-in-out both;
+  }
+  @keyframes title-old-out { 0%, 12% { opacity: 1; } 84%, 100% { opacity: 0; } }
+  @keyframes title-new-in { 0%, 12% { opacity: 0; } 84%, 100% { opacity: 1; } }
+}
