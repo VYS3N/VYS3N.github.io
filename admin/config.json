@@ -890,6 +890,13 @@
                   "label": "讨论分类 ID",
                   "widget": "string",
                   "required": false
+                },
+                {
+                  "name": "fallbackCategory",
+                  "label": "备用讨论分类标识",
+                  "widget": "string",
+                  "required": false,
+                  "hint": "填写允许访客发起讨论的分类标识，例如 general。"
                 }
               ]
             }
