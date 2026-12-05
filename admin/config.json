@@ -862,9 +862,9 @@
               "fields": [
                 {
                   "name": "enabled",
-                  "label": "启用评论",
+                  "label": "启用 GitHub 评论",
                   "widget": "boolean",
-                  "default": true
+                  "default": false
                 },
                 {
                   "name": "repo",
